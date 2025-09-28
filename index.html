@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-text">Welcome Back! 👋</div>
+        
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+            <div class="form-group">
+                <label for="username">Your Name:</label>
+                <input type="text" id="username" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password">
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="show-password">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword">Show Password</label>
+                </div>
+            </div>
+
+            <button class="btn" onclick="login()">Login</button>
+            
+            <button class="btn google-btn" onclick="signInWithGoogle()">
+                <span>Sign in with Google</span>
+            </button>
+
+            <div class="links">
+                <a class="link" onclick="showForgotPassword()">Forgot Password?</a>
+                <a class="link" onclick="showSignup()">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" style="display: none;">
+            <div class="form-group">
+                <label for="signupName">Full Name:</label>
+                <input type="text" id="signupName" placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupEmail">Email:</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupPassword">Create Password:</label>
+                <input type="password" id="signupPassword" placeholder="Create a strong password">
+                <div class="password-strength">
+                    <div class="strength-bar" id="signupStrengthBar"></div>
+                </div>
+                <div class="show-password">
+                    <input type="checkbox" id="showSignupPassword">
+                    <label for="showSignupPassword">Show Password</label>
+                </div>
+            </div>
+
+            <button class="btn" onclick="signup()">Sign Up</button>
+            
+            <div class="links">
+                <a class="link" onclick="showLogin()">Back to Login</a>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgotPasswordForm" style="display: none;">
+            <div class="form-group">
+                <label for="forgotEmail">Enter your email:</label>
+                <input type="email" id="forgotEmail" placeholder="Enter your registered email">
+            </div>
+
+            <button class="btn" onclick="sendOTP()">Send OTP</button>
+
+            <div class="otp-section" id="otpSection">
+                <div class="form-group">
+                    <label for="otp">Enter OTP:</label>
+                    <input type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password:</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password">
+                </div>
+
+                <button class="btn" onclick="resetPassword()">Reset Password</button>
+            </div>
+
+            <div class="links">
+                <a class="link" onclick="showLogin()">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
